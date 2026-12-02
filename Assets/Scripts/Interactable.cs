@@ -1,0 +1,36 @@
+
+using UnityEngine;
+using UnityEngine.Events;
+
+[RequireComponent(typeof(Collider2D))]
+public class Interactable : MonoBehaviour
+{
+    [Header("Interaction Settings")]
+    [SerializeField] private string interactionPrompt = "Interact";
+    [SerializeField] private bool canInteract = true;
+
+    [Header("Interaction Event")]
+    [SerializeField] private UnityEvent onInteract;
+
+    public string InteractionPrompt => interactionPrompt;
+    public bool CanInteract => canInteract;
+
+    public float DistanceFrom(Transform player)
+    {
+        return Vector2.Distance(player.position, transform.position);
+    }
+
+    public void Interact()
+    {
+        if (!canInteract) return;
+
+          Debug.Log(gameObject.name + " was interacted with!");
+
+        onInteract?.Invoke();
+    }
+
+    public void SetCanInteract(bool value)
+    {
+        canInteract = value;
+    }
+}
