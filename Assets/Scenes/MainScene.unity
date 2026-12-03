@@ -269,6 +269,7 @@ GameObject:
   - component: {fileID: 145931184}
   - component: {fileID: 145931183}
   - component: {fileID: 145931182}
+  - component: {fileID: 145931185}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -423,6 +424,20 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &145931185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 145931180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b311ed3bddc2a409fb44fd6e1b79c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement2D
+  speed: 3
+  canMove: 1
 --- !u!1 &157844270
 GameObject:
   m_ObjectHideFlags: 0
@@ -687,7 +702,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 405541281}
-  - component: {fileID: 405541282}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -711,20 +725,6 @@ Transform:
   - {fileID: 145931181}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &405541282
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 405541280}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4b311ed3bddc2a409fb44fd6e1b79c5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement2D
-  speed: 3
-  canMove: 1
 --- !u!1 &413794243
 GameObject:
   m_ObjectHideFlags: 0
@@ -966,7 +966,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf8456863690f87488ce70c4de98b400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow2D
-  target: {fileID: 405541281}
+  target: {fileID: 145931181}
   smoothSpeed: 4
   minX: -3.11
   maxX: 3.11
