@@ -5,6 +5,7 @@ using UnityEngine;
 public class InteractionTestActions : MonoBehaviour
 {
     private string lastMessage = "";
+    public bool IsShowingMessage => !string.IsNullOrEmpty(lastMessage);
     private Coroutine messageRoutine;
 
     public void InspectBackpack()
@@ -49,7 +50,7 @@ public class InteractionTestActions : MonoBehaviour
         style.normal.textColor = Color.white;
 
         GUI.Label(
-            new Rect(0, Screen.height - 160, Screen.width, 60),
+          new Rect(0, 40, Screen.width, 60),
             lastMessage,
             style
         );
