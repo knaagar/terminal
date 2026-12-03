@@ -10,10 +10,13 @@ public class Interactable : MonoBehaviour
     [SerializeField] private bool canInteract = true;
 
     [Header("Interaction Event")]
+    [SerializeField] private UnityEvent onFirstInteract;
     [SerializeField] private UnityEvent onInteract;
-
+    
+    private bool hasInteracted = false;
     public string InteractionPrompt => interactionPrompt;
     public bool CanInteract => canInteract;
+
 
     public float DistanceFrom(Transform player)
     {
@@ -23,7 +26,11 @@ public class Interactable : MonoBehaviour
     public void Interact()
     {
         if (!canInteract) return;
-
+        if (!hasInteracted)
+        {
+            hasInteracted = true;
+            onFirstInteract?.Invoke();
+        }
           Debug.Log(gameObject.name + " was interacted with!");
 
         onInteract?.Invoke();
