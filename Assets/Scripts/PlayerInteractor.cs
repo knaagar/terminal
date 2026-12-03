@@ -8,7 +8,6 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] private LayerMask interactableLayers = ~0;
 
     private Interactable currentInteractable;
-    private InteractionTestActions interactionActions;
 
     void Update()
     {
@@ -71,8 +70,4 @@ public class PlayerInteractor : MonoBehaviour
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, interactionRadius);
     }
-    void Awake()
-{
-    interactionActions = GetComponent<InteractionTestActions>();
-}
 }
