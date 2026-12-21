@@ -50,6 +50,9 @@ TagManager:
   - name: Midground
     uniqueID: 3811382285
     locked: 0
+  - name: Interactables
+    uniqueID: 2129658963
+    locked: 0
   - name: Player
     uniqueID: 1797656251
     locked: 0
